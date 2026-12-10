@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Post",
+  "description": "A piece of content, from idea to published, for one channel.",
+  "type": "object",
+  "required": ["id", "title", "channel", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S" },
+    "channel": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+      "description": "The id of the channel it goes out on."
+    },
+    "status": {
+      "enum": ["idea", "writing", "review", "scheduled", "published"],
+      "description": "Where it is: an idea, being written, in review, scheduled to go out, or out."
+    },
+    "owner": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S" },
+    "due": { "type": "string", "format": "date", "description": "The day the draft is due." },
+    "publish_at": { "type": "string", "format": "date-time", "description": "When it goes out, or went out." },
+    "link": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "Where it can be seen once out."
+    },
+    "notes": { "type": "string", "maxLength": 4000 },
+    "tags": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" }
+    }
+  }
+}

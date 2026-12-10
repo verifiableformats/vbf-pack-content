@@ -1,0 +1,64 @@
+{
+  "description": "Examples of the content pack. Each file in pass/ has no problem; each file in fail/ has exactly the problems listed.",
+  "cases": [
+    {
+      "file": "pass/content-panel.vbf.json",
+      "valid": true,
+      "note": "A team's content panel: counts, a pipeline board whose cards move by status, a calendar of what goes out, a searchable table, and forms to add, edit and remove a post."
+    },
+    {
+      "file": "fail/post-channel-unknown.vbf.json",
+      "valid": false,
+      "problems": ["content.post.channel"],
+      "note": "A post for a channel the file does not have."
+    },
+    {
+      "file": "fail/post-scheduled-no-date.vbf.json",
+      "valid": false,
+      "problems": ["content.post.date"],
+      "note": "A scheduled post without the day it goes out."
+    },
+    {
+      "file": "fail/post-published-no-link.vbf.json",
+      "valid": false,
+      "problems": ["content.post.link"],
+      "note": "A published post without its link."
+    },
+    {
+      "file": "fail/post-status-unknown.vbf.json",
+      "valid": false,
+      "problems": ["content.shape"],
+      "note": "A post with a status the pack does not have."
+    },
+    {
+      "file": "fail/post-link-not-address.vbf.json",
+      "valid": false,
+      "problems": ["content.shape"],
+      "note": "A post whose link is not a web address."
+    },
+    {
+      "file": "fail/channel-duplicate-name.vbf.json",
+      "valid": false,
+      "problems": ["content.channel.name"],
+      "note": "Two channels with the same name."
+    },
+    {
+      "file": "fail/board-lane-unknown.vbf.json",
+      "valid": false,
+      "problems": ["content.view.lane"],
+      "note": "A pipeline lane for a status posts do not have."
+    },
+    {
+      "file": "fail/view-field-unknown.vbf.json",
+      "valid": false,
+      "problems": ["content.view.field"],
+      "note": "A table column of a field posts do not have."
+    },
+    {
+      "file": "fail/calendar-not-date.vbf.json",
+      "valid": false,
+      "problems": ["content.view.date"],
+      "note": "A calendar of posts on a field that is not a date."
+    }
+  ]
+}

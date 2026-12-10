@@ -1,0 +1,65 @@
+[
+  {
+    "id": "content.post.channel",
+    "strength": "craft",
+    "target": "content:Post",
+    "phase": "references",
+    "check": "size(channel_entities) == 0 || channel_ids.exists(l, self.channel in l)",
+    "says": "The post is for a channel the file does not have.",
+    "origin": "VBF 0: a post goes out on one of the team's channels."
+  },
+  {
+    "id": "content.post.date",
+    "strength": "craft",
+    "target": "content:Post",
+    "phase": "references",
+    "check": "!(self.status in ['scheduled', 'published']) || has(self.publish_at)",
+    "says": "The post is scheduled or published without the day it goes out.",
+    "origin": "Content teams: a scheduled post with no date is never sent, and a published one with no date cannot be found on the calendar."
+  },
+  {
+    "id": "content.post.link",
+    "strength": "practice",
+    "target": "content:Post",
+    "phase": "references",
+    "check": "self.status != 'published' || has(self.link)",
+    "says": "The post is published without its link.",
+    "origin": "Content teams: the link is how the team checks it went out and measures it."
+  },
+  {
+    "id": "content.channel.name",
+    "strength": "craft",
+    "target": "content:Channel",
+    "phase": "references",
+    "check": "channels.all(l, size(l.filter(c, c.name == self.name)) <= 1)",
+    "says": "Another channel has the same name.",
+    "origin": "VBF 0: a person chooses a channel by its name, so two with one name are mixed up."
+  },
+  {
+    "id": "content.view.field",
+    "strength": "craft",
+    "target": "/parts/*",
+    "phase": "references",
+    "check": "!(self.kind in ['workspace:Table', 'workspace:Board', 'workspace:Calendar'] && self.source in post_entities) || ((has(self.columns) ? self.columns.map(c, c.field) : []) + (has(self.sort) ? [self.sort.field] : []) + (has(self.group) ? [self.group] : []) + (has(self.title) ? [self.title] : []) + (has(self.show) ? self.show : []) + (has(self.date) ? [self.date] : [])).all(f, f in ['id', 'title', 'channel', 'status', 'owner', 'due', 'publish_at', 'link', 'notes', 'tags'])",
+    "says": "The view names a field posts do not have.",
+    "origin": "VBF 0: a view shows the fields its records have."
+  },
+  {
+    "id": "content.view.lane",
+    "strength": "craft",
+    "target": "workspace:Board",
+    "phase": "references",
+    "check": "!(self.source in post_entities) || self.group != 'status' || self.lanes.all(l, l.value in ['idea', 'writing', 'review', 'scheduled', 'published'])",
+    "says": "A lane is for a status posts do not have.",
+    "origin": "VBF 0: a pipeline's lanes are the statuses of a post."
+  },
+  {
+    "id": "content.view.date",
+    "strength": "craft",
+    "target": "workspace:Calendar",
+    "phase": "references",
+    "check": "!(self.source in post_entities) || self.date in ['due', 'publish_at']",
+    "says": "The calendar places posts on a field that is not one of their dates.",
+    "origin": "VBF 0: a calendar of posts shows when drafts are due or when posts go out."
+  }
+]

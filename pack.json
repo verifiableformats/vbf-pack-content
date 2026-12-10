@@ -1,0 +1,27 @@
+{
+  "id": "content",
+  "version": "0.1.0",
+  "says": "Posts and channels of a team that makes content, from idea to published.",
+  "depends": { "core": "0.1.0", "app": "0.1.0", "workspace": "0.1.0" },
+  "kinds": { "Post": "kinds/Post.schema.json", "Channel": "kinds/Channel.schema.json" },
+  "values": [
+    {
+      "name": "post_entities",
+      "is": "has(root.data) ? root.data.filter(e, has(root.data[e].kind) && root.data[e].kind == 'content:Post') : []"
+    },
+    {
+      "name": "channel_entities",
+      "is": "has(root.data) ? root.data.filter(e, has(root.data[e].kind) && root.data[e].kind == 'content:Channel') : []"
+    },
+    {
+      "name": "channels",
+      "is": "has(root.records) ? channel_entities.filter(e, e in root.records).map(e, root.records[e]) : []"
+    },
+    { "name": "channel_ids", "is": "channels.map(l, l.map(c, c.id))" },
+    {
+      "name": "post_views",
+      "is": "root.parts.filter(p, p.kind in ['workspace:Table', 'workspace:Board', 'workspace:Calendar'] && p.source in post_entities)"
+    }
+  ],
+  "phases": ["references"]
+}
