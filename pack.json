@@ -1,6 +1,7 @@
 {
   "id": "content",
   "version": "0.1.0",
+  "layer": "domain",
   "says": "Posts and channels of a team that makes content, from idea to published.",
   "depends": { "core": "0.1.0", "app": "0.1.0", "workspace": "0.1.0" },
   "kinds": { "Post": "kinds/Post.schema.json", "Channel": "kinds/Channel.schema.json" },
